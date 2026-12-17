@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
-import AlunoCard from "../../components/AlunoCard";
-import "../globals.css";
+import AlunoCard from "@/components/AlunoCard";
 
-export default function PageAlunos() {
+
+export default function PageConsultAlunos() {
     const [alunos, setAlunos] = useState([]);
 
     useEffect(() => {

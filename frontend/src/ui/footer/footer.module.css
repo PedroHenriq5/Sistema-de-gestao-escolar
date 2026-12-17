@@ -1,0 +1,27 @@
+.footer {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  background-color: #111827; 
+  color: #9ca3af;            
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid #1f2937;
+  margin-top: auto;         
+}
+
+.footer p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footerLink {
+  color: #f3f4f6;           
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.footerLink:hover {
+  color: #60a5fa;           
+  text-decoration: underline;
+}
