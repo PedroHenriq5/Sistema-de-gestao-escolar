@@ -1,12 +1,40 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import ProfessorCard from "../../components/ProfessorCard";
-import "../globals.css";
+import styles from "./page.module.css"
+import CreateSection from "@/ui/CreateSections/CreateSection"
 
 export default function Page() {
     const [professores, setProfessores] = useState([]);
+
+    async function PageCreateProfessores(dados) {
+        try{
+            const resposta = await fetch("http://localhost:3001/professores", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(dados)
+            });
+
+            if(!resposta.ok){
+                throw new Error("Erro ao cadastrar o professor")
+            };
+
+            const professorCadastrado = resposta.json();
+
+            setProfessores((prevProfessores) => [
+                ...prevProfessores,
+                professorCadastrado
+        ])
+
+
+        } catch(error){
+            console.log(error);
+            throw error;
+        }
+    }
 
     useEffect(() => {
         async function buscarProfessor() {
@@ -30,13 +58,48 @@ export default function Page() {
     }, []);
 
     return (
-        <main className="container">
-            <header className="header">
-                <h1>Lista de Professores</h1>
-                <p>Confira os professores cadastrados no sistema.</p>
-            </header>
+        <main className={styles.container}>
+            <CreateSection
+                className={styles.createSection}
+                title="Cadastrar Professor"
+                description="Preencha os campos abaixo para cadastrar um novo Professor."
+                fields={[
+                    {
+                        name: "Nome",
+                        label: "Nome do professor",
+                        placeholder: "Exemplo: Jose Marcos",
+                        required: true
+                    },
+                    {
+                        name: "CPF",
+                        label: "CPF",
+                        placeholder: "Exemplo: 123.456.789-00",
+                        required: true
+                    },
+                    {
+                        name: "email",
+                        label: "Email",
+                        type: "email",
+                        placeholder: "Exemplo: pedro@example.com",
+                        required: true
+                    },
+                    {
+                        name: "Telefone",
+                        label: "Telefone",
+                        placeholder: "Exemplo: (11) 91234-5678",
+                        required: true
+                    },
+                    {
+                        name:"Area",
+                        label: "Area de atuação",
+                        placeholder: "Cibersegurança",
+                        required: true
+                    }
+                ]}
+                onSubmit={PageCreateProfessores}
+            />
 
-            <section className="lista">
+            <section className={styles.lista}>
                 {professores.map((professor) => (
                     <ProfessorCard
                         key={professor.id}

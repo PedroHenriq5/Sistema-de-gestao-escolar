@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 
-//Rotas de alunos
 let proximoIdAluno = 1;
 
 const alunos = [];
@@ -23,21 +22,33 @@ router.get('/:id', (req, res) => {
 
 router.post('/', (req, res) => {
     try{
-        const { nome, curso } = req.body;
-    const aluno = {
-        id: proximoIdAluno,
-        nome,
-        curso
-    };
+        const { nome, curso, email, cpf, telefone } = req.body;
 
-    proximoIdAluno++;
+        if (!nome || !curso || !email || !cpf || !telefone) {
+            return res.status(400).json({
+                mensagem: 'Preencha todos os campos'
+            });
+        }
 
-    alunos.push(aluno);
-    console.log(aluno);
-    res.status(201).json(aluno);
-    } catch (error) {
-        res.status(400).json({ mensagem: 'Erro ao cadastrar aluno', error: error.message });
-    }
+        const aluno = {
+            id: proximoIdAluno,
+            nome,
+            curso,
+            email,
+            cpf,
+            telefone
+        };
+
+        proximoIdAluno++;
+
+        alunos.push(aluno);
+
+        console.log(aluno);
+
+        res.status(201).json(aluno);
+        } catch (error) {
+            res.status(400).json({ mensagem: 'Erro ao cadastrar aluno', error: error.message });
+        }
 });
 
 router.put('/:id', (req, res)=>{
@@ -52,7 +63,10 @@ router.put('/:id', (req, res)=>{
         const alunoAtualizado = {
             id,
             nome: req.body.nome ?? aluno.nome,
-            curso: req.body.curso ?? aluno.curso
+            curso: req.body.curso ?? aluno.curso,
+            email: req.body.email ?? aluno.email,
+            cpf: req.body.cpf ?? aluno.cpf,
+            telefone: req.body.telefone ?? aluno.telefone
         }
 
         alunos[alunos.findIndex(aluno => aluno.id == id)] = alunoAtualizado;    

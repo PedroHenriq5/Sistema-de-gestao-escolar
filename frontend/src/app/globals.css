@@ -6,6 +6,7 @@
   --border: #e0e5ec;
   --heading: #24344d;
   --text-muted: #596579;
+  --card: #f1f5f9;
   --subtitle: #687386;
   --accent: #2563eb;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -19,6 +20,7 @@
   --border: #1f2937;
   --heading: #f1f5f9;
   --text-muted: #cbd5e1;
+  --card: #1e293b;
   --subtitle: #94a3b8;
   --accent: #60a5fa;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);

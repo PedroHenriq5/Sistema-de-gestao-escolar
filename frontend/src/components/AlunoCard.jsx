@@ -6,6 +6,7 @@ export default function AlunoCard({ aluno }) {
 
       <p>
         <strong>Curso:</strong> {aluno.curso}
+        <strong>CPF:</strong> {aluno.cpf}
       </p>
     </article>
   );

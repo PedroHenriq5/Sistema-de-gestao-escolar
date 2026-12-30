@@ -1,0 +1,13 @@
+.container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 32px;
+}
+
+.createSection{
+    margin-bottom: 32px;
+    width: 60%;
+}
